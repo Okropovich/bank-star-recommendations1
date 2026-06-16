@@ -1,0 +1,66 @@
+2026-06-17 01:27:41.950497+03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "TRANSACTION" not found (this database is empty); SQL statement:
+SELECT COUNT(*) > 0
+FROM transaction t
+JOIN product p ON t.product_id = p.id
+WHERE t.user_id = ? AND p.type = ?
+ [42104-224]
+2026-06-17 01:27:52.158595+03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "TRANSACTION" not found (this database is empty); SQL statement:
+SELECT COUNT(*) > 0
+FROM transaction t
+JOIN product p ON t.product_id = p.id
+WHERE t.user_id = ? AND p.type = ?
+ [42104-224]
+2026-06-17 01:31:34.475719+03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Таблица "TRANSACTION" не найдена
+Table "TRANSACTION" not found; SQL statement:
+SELECT COUNT(*) > 0
+FROM transaction t
+JOIN product p ON t.product_id = p.id
+WHERE t.user_id = ? AND p.type = ?
+ [42102-224]
+2026-06-17 01:32:27.953324+03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Таблица "TRANSACTION" не найдена
+Table "TRANSACTION" not found; SQL statement:
+SELECT COUNT(*) > 0
+FROM transaction t
+JOIN product p ON t.product_id = p.id
+WHERE t.user_id = ? AND p.type = ?
+ [42102-224]
+2026-06-17 01:34:02.023006+03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Таблица "TRANSACTION" не найдена
+Table "TRANSACTION" not found; SQL statement:
+SELECT COUNT(*) > 0
+FROM transaction t
+JOIN product p ON t.product_id = p.id
+WHERE t.user_id = ? AND p.type = ?
+ [42102-224]
+2026-06-17 01:38:47.202075+03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Таблица "TRANSACTION" не найдена
+Table "TRANSACTION" not found; SQL statement:
+SELECT COUNT(*) > 0
+FROM transaction t
+JOIN product p ON t.product_id = p.id
+WHERE t.user_id = ? AND p.type = ?
+ [42102-224]
+2026-06-17 01:41:46.399966+03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Таблица "TRANSACTION" не найдена
+Table "TRANSACTION" not found; SQL statement:
+SELECT COUNT(*) > 0
+FROM transaction t
+JOIN product p ON t.product_id = p.id
+WHERE t.user_id = ? AND p.type = ?
+ [42102-224]
+2026-06-17 01:41:48.257776+03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Таблица "TRANSACTION" не найдена
+Table "TRANSACTION" not found; SQL statement:
+SELECT COUNT(*) > 0
+FROM transaction t
+JOIN product p ON t.product_id = p.id
+WHERE t.user_id = ? AND p.type = ?
+ [42102-224]
+2026-06-17 01:43:05.270151+03:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Таблица "TRANSACTION" не найдена
+Table "TRANSACTION" not found; SQL statement:
+SELECT * FROM transaction LIMIT 5 [42102-224]
