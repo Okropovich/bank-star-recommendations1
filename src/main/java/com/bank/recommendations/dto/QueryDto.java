@@ -1,7 +1,6 @@
 package com.bank.recommendations.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-
 import java.util.List;
 
 public class QueryDto {

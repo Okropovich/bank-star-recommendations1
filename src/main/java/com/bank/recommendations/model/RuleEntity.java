@@ -1,6 +1,5 @@
 package com.bank.recommendations.model;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 
 import java.util.UUID;
@@ -22,8 +21,7 @@ public class RuleEntity {
     @Column(name = "product_text", nullable = false)
     private String productText;
 
-    @Column(name = "rule_json", columnDefinition = "JSONB", nullable = false)
-    @JsonProperty("rule")
+    @Column(name = "rule_json", columnDefinition = "TEXT", nullable = false)
     private String ruleJson;
 
     public RuleEntity() {}

@@ -1,7 +1,7 @@
 package com.bank.recommendations.controller;
 
 import com.bank.recommendations.dto.RuleRequest;
-import com.bank.recommendations.model.RuleEntity;
+import com.bank.recommendations.dto.RuleResponse;
 import com.bank.recommendations.service.RuleService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -22,14 +22,14 @@ public class RuleController {
     }
 
     @PostMapping
-    public ResponseEntity<RuleEntity> createRule(@RequestBody RuleRequest request) {
-        RuleEntity saved = ruleService.saveRule(request);
-        return ResponseEntity.ok(saved);
+    public ResponseEntity<RuleResponse> createRule(@RequestBody RuleRequest request) {
+        RuleResponse response = ruleService.saveRule(request);
+        return ResponseEntity.ok(response);
     }
 
     @GetMapping
-    public ResponseEntity<Map<String, List<RuleEntity>>> getAllRules() {
-        Map<String, List<RuleEntity>> response = new HashMap<>();
+    public ResponseEntity<Map<String, List<RuleResponse>>> getAllRules() {
+        Map<String, List<RuleResponse>> response = new HashMap<>();
         response.put("data", ruleService.getAllRules());
         return ResponseEntity.ok(response);
     }

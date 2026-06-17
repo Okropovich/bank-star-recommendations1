@@ -19,9 +19,13 @@
             <column name="product_text" type="TEXT">
                 <constraints nullable="false"/>
             </column>
-            <column name="rule_json" type="JSONB">
+            <column name="rule_json" type="TEXT">
                 <constraints nullable="false"/>
             </column>
         </createTable>
+
+        <sql>
+            CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+        </sql>
     </changeSet>
 </databaseChangeLog>

@@ -1,11 +1,11 @@
 package com.bank.recommendations.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-
 import java.util.List;
 import java.util.UUID;
 
 public class RecommendationResponse {
+
     @JsonProperty("user_id")
     private UUID userId;
 
