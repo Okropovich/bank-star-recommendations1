@@ -64,3 +64,15 @@ WHERE t.user_id = ? AND p.type = ?
 org.h2.jdbc.JdbcSQLSyntaxErrorException: Таблица "TRANSACTION" не найдена
 Table "TRANSACTION" not found; SQL statement:
 SELECT * FROM transaction LIMIT 5 [42102-224]
+2026-06-17 16:55:41.437902+03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Таблица "RULES" не найдена
+Table "RULES" not found; SQL statement:
+select re1_0.id,re1_0.product_id,re1_0.product_name,re1_0.product_text,re1_0.rule_json from rules re1_0 [42102-224]
+2026-06-17 16:55:45.523441+03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Таблица "RULES" не найдена
+Table "RULES" not found; SQL statement:
+select re1_0.id,re1_0.product_id,re1_0.product_name,re1_0.product_text,re1_0.rule_json from rules re1_0 [42102-224]
+2026-06-17 16:55:46.332864+03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Таблица "RULES" не найдена
+Table "RULES" not found; SQL statement:
+select re1_0.id,re1_0.product_id,re1_0.product_name,re1_0.product_text,re1_0.rule_json from rules re1_0 [42102-224]
