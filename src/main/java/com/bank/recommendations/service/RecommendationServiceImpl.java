@@ -24,21 +24,24 @@ public class RecommendationServiceImpl implements RecommendationService {
     private final RuleRepository ruleRepository;
     private final RecommendationsRepository recommendationsRepository;
     private final ObjectMapper objectMapper;
+    private final RuleStatService ruleStatService;
 
     public RecommendationServiceImpl(List<RecommendationRuleSet> ruleSets,
                                      RuleRepository ruleRepository,
                                      RecommendationsRepository recommendationsRepository,
-                                     ObjectMapper objectMapper) {
+                                     ObjectMapper objectMapper,
+                                     RuleStatService ruleStatService) {
         this.ruleSets = ruleSets;
         this.ruleRepository = ruleRepository;
         this.recommendationsRepository = recommendationsRepository;
         this.objectMapper = objectMapper;
+        this.ruleStatService = ruleStatService;
     }
 
     @Override
     public RecommendationResponse getRecommendations(UUID userId) {
         List<ProductDto> recommendations = new ArrayList<>();
-        List<UUID> addedProductIds = new ArrayList<>(); // Для отслеживания уже добавленных продуктов
+        List<UUID> addedProductIds = new ArrayList<>();
 
         // 1. Фиксированные правила
         for (RecommendationRuleSet ruleSet : ruleSets) {
@@ -50,10 +53,13 @@ public class RecommendationServiceImpl implements RecommendationService {
             });
         }
 
-        // 2. Динамические правила из PostgreSQL
+        // 2. Динамические правила из PostgreSQL + СТАТИСТИКА!
         List<RuleEntity> rules = ruleRepository.findAll();
         for (RuleEntity rule : rules) {
             if (evaluateRule(userId, rule)) {
+                // Увеличиваем счетчик срабатываний
+                ruleStatService.incrementStat(rule.getId());
+
                 ProductDto product = new ProductDto(
                         rule.getProductId(),
                         rule.getProductName(),
@@ -69,6 +75,7 @@ public class RecommendationServiceImpl implements RecommendationService {
         return new RecommendationResponse(userId, recommendations);
     }
 
+    // Остальные методы без изменений...
     private boolean evaluateRule(UUID userId, RuleEntity rule) {
         try {
             List<QueryDto> queries = objectMapper.readValue(

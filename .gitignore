@@ -38,7 +38,7 @@ build/
 
 .DS_Store
 
-
+echo ".idea/" >> .gitignore
 *.mv.db
 *.trace.db
 transaction.mv.db

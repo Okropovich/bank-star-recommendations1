@@ -138,4 +138,8 @@ public class RecommendationsRepository {
         public BigDecimal getDeposit() { return deposit; }
         public BigDecimal getWithdraw() { return withdraw; }
     }
+    public void clearAllCaches() {
+        hasProductCache.invalidateAll();
+        sumCache.invalidateAll();
+    }
 }

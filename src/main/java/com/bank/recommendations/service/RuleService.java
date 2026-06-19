@@ -19,12 +19,13 @@ public class RuleService {
 
     private final RuleRepository ruleRepository;
     private final ObjectMapper objectMapper;
+    private final RuleStatService ruleStatService;
 
-    public RuleService(RuleRepository ruleRepository, ObjectMapper objectMapper) {
+    public RuleService(RuleRepository ruleRepository, ObjectMapper objectMapper, RuleStatService ruleStatService) {
         this.ruleRepository = ruleRepository;
         this.objectMapper = objectMapper;
+        this.ruleStatService = ruleStatService;
     }
-
     public RuleResponse saveRule(RuleRequest request) {
         try {
             String ruleJson = objectMapper.writeValueAsString(request.getRule());
@@ -71,6 +72,9 @@ public class RuleService {
     }
 
     public void deleteRule(UUID id) {
+        // Сначала удаляем статистику
+        ruleStatService.deleteStatByRuleId(id);
+        // Потом удаляем правило
         ruleRepository.deleteById(id);
     }
 }
